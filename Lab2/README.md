@@ -1,20 +1,17 @@
-# Lab 2 — Selective memory pre-allocation
-
-**When does preparing predicted pages reduce runtime faults enough to justify the time and memory it costs?**
+# Lab 2 — When does a page get RAM?
 
 [Student handout](STUDENT.md)
 
-The C++ benchmark replays identical traces on fresh 64 MiB mappings under demand paging, complete pre-allocation, and selective pre-allocation based on four past rounds. It records minor faults by phase, resident memory, and total time. The results below use five-trial medians at 25% access density.
+The program reserves **eight pages** and writes to **pages 2 and 6**. On the first write to a fresh page, Linux gives it space in RAM. This causes a minor page fault.
 
-## Four conclusions
+The benchmark starts each run with a fresh mapping. Selective preparation uses page 2 from the previous round.
 
-1. **Pages get physical backing on first write.** A fresh 64 MiB mapping had **zero resident bytes**. Writing to 4,096 of its 4 KiB pages under demand paging used **16 MiB** and triggered **4,096 runtime minor faults**.
-2. **Complete pre-allocation moves faults into preparation.** Touching every page produced **16,384 preparation faults**, **zero runtime faults**, and **64 MiB** of resident memory.
-3. **Selective pre-allocation depends on predictable page use.** For the repeated sequential workload, it reached **zero runtime faults** with **16 MiB** resident. After the dynamic workload shifted to new pages, it still incurred **4,096 runtime faults** at every tested threshold.
-4. **Faster execution can cost more time overall.** For the hotspot workload, a 25% prediction threshold cut the execution phase from **2.48 ms to 1.63 ms**. Prediction and preparation brought total time to **5.42 ms**, compared with **2.48 ms** under demand paging.
+| Policy | Faults before the run | Faults during the run | Pages in RAM after the run |
+| --- | ---: | ---: | ---: |
+| Demand | 0 | 2 | 2 |
+| Complete | 8 | 0 | 8 |
+| Selective | 1 | 1 | 2 |
 
-## Run and inspect
+Demand prepares pages as the program uses them. Complete prepares every page upfront. Selective prepares page 2 upfront and leaves page 6 to be set up during the run.
 
-Run `./Lab2/plot.sh` from the workspace root with Linux, `g++`, and `gnuplot`.
-
-The script generates the summary and trial CSVs, both plots, and `hardware.txt` in `Lab2/results/`.
+Run `./Lab2/plot.sh` from the workspace root on Linux with `g++` and `gnuplot`. It saves the median of five trials in `results/summary.csv` and generates `results/tradeoffs.png`.

@@ -15,6 +15,6 @@ The C++ benchmark replays identical traces on fresh 64 MiB mappings under demand
 
 ## Run and inspect
 
-Run `./"Lab 2"/plot.sh` from the workspace root with Linux, `g++`, and `gnuplot`.
+Run `./Lab2/plot.sh` from the workspace root with Linux, `g++`, and `gnuplot`.
 
-[Fault plot](results/density.png) · [Trade-off plot](results/tradeoffs.png) · [Summary CSV](results/summary.csv) · [Individual trials](results/trials.csv) · [Hardware](results/hardware.txt)
+The script generates the summary and trial CSVs, both plots, and `hardware.txt` in `Lab2/results/`.

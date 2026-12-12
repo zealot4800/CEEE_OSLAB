@@ -19,3 +19,7 @@ experiment
 .env
 .env.*
 !.env.example
+
+# Generated benchmark results
+/Lab1/results/
+/Lab2/results/

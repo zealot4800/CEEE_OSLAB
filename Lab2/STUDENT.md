@@ -6,7 +6,7 @@
 
 Demand paging writes pages as the workload reaches them. Complete pre-allocation writes every page up front. Selective pre-allocation writes pages chosen from past access patterns. For a 64 MiB mapping where the workload uses 25% of its pages, predict which policy produces the fewest execution faults and which uses the most resident memory. Give a reason for each prediction.
 
-On Linux with `g++`, `gnuplot`, `lscpu`, and `taskset`, run `./"Lab 2"/plot.sh` from the workspace root. Use `summary.csv` in `Lab 2/results/` and filter to `density_pct = 25` for all four tasks. This means the workload writes to one quarter of the mapping’s distinct pages. Each run refreshes the CSVs and plots, so record your baseline figures before changing the code.
+On Linux with `g++`, `gnuplot`, `lscpu`, and `taskset`, run `./Lab2/plot.sh` from the workspace root. Use `summary.csv` in `Lab2/results/` and filter to `density_pct = 25` for all four tasks. This means the workload writes to one quarter of the mapping’s distinct pages. Each run refreshes the CSVs and plots, so record your baseline figures before changing the code.
 
 ## Procedure
 

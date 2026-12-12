@@ -111,4 +111,4 @@ plot data using (slot(0)>1 ? slot(0) : NaN):(column("precision_pct")) \
 unset multiplot
 EOF
 
-printf 'Results and plots written to Lab 2/results/\n'
+printf 'Results and plots written to Lab2/results/\n'

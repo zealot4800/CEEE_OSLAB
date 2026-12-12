@@ -17,4 +17,4 @@ The C++ benchmark times array traversal from 16 KiB to 64 MiB and sums a 4096 ×
 
 Run `./Lab1/plot.sh` from the workspace root with Linux, `g++`, and `gnuplot`.
 
-[Array plot](results/memory.png) · [Matrix plot](results/matrix.png) · [Array CSV](results/memory.csv) · [Matrix CSV](results/matrix.csv) · [Hardware](results/hardware.txt)
+The script generates `memory.csv`, `matrix.csv`, their plots, and `hardware.txt` in `Lab1/results/`.

@@ -106,9 +106,8 @@ do for [i=1:words(caches)] {
 set style line 1 lc rgb '#0072b2' lw 2 pt 7
 set style line 2 lc rgb '#d55e00' lw 2 pt 5
 set style line 3 lc rgb '#009e73' lw 2 pt 9
-set style line 4 lc rgb '#8b42a5' lw 2 pt 13
-array patterns[4] = ['Sequential', 'Random', 'Strided', 'Pointer chasing']
-plot for [i=1:4] 'results/memory.csv' \
+array patterns[3] = ['Sequential', 'Random', 'Strided']
+plot for [i=1:3] 'results/memory.csv' \
      using 1:(strcol(2) eq patterns[i] ? $5 : NaN) \
      with linespoints ls i title patterns[i]
 

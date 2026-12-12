@@ -113,20 +113,6 @@ void benchmark_memory(std::ostream& out, const std::vector<std::size_t>& sizes_k
             }
             return sum;
         }));
-
-        // Reuse the data storage for one cycle through every index.
-        const Value start = order.front();
-        for (std::size_t i = 1; i < count; ++i) {
-            data[order[i - 1]] = order[i];
-        }
-        data[order.back()] = start;
-        record("Pointer chasing", measure(passes, start, [&] {
-            Value index = start;
-            for (std::size_t i = 0; i < count; ++i) {
-                index = data[index];
-            }
-            return index;
-        }));
     }
 }
 

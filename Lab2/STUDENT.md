@@ -15,6 +15,3 @@ On Linux with `g++`, `gnuplot`, `lscpu`, and `taskset`, run `./Lab2/plot.sh` fro
 3. **Prediction under a workload shift.** Compare `Selective` at a 50% threshold against `Demand` for both `Sequential` and `Dynamic`. Use `execution_minor` and the selective `recall_pct` to explain why the predictor helps one workload more than the other.
 4. **Prediction cost.** In `predict` in `experiment.cpp`, give each history round one vote and update the maximum possible score in the threshold test. Rerun and compare the two predictors on `Hotspot` at the 50% threshold using `execution_minor`, `rss_final_kib`, `execution_ms`, and `total_ms`. Which predictor would you use if time from prediction through execution matters most?
 
-## Submit
-
-Include your predictions, the C++ change, and **four numbered conclusions**, one per task. For each conclusion, cite measurements with units and explain what they show.

@@ -1,0 +1,12 @@
+Benchmark CPU: 0
+Linux 6.8.0-149-lowlatency
+Architecture:                            x86_64
+CPU(s):                                  32
+Model name:                              Intel(R) Core(TM) i9-14900K
+Base page size: 4096 bytes
+MemTotal:       131634956 kB
+MemAvailable:   113902032 kB
+SwapTotal:       2097148 kB
+System transparent huge pages: always [madvise] never
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Build flags: -std=c++17 -O3 -Wall -Wextra

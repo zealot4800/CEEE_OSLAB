@@ -1,0 +1,21 @@
+# C++ builds and temporary benchmark executables
+build/
+*.o
+*.out
+experiment
+.experiment.*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local workspace configuration and credentials
+/.agents/
+/.aws/
+/.codex/
+.env
+.env.*
+!.env.example
